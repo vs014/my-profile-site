@@ -1,0 +1,35 @@
+# OS 생성 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 에디터/IDE 설정
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Claude Code 로컬 설정
+.claude/
+
+# 로그
+*.log
+npm-debug.log*
+
+# 임시 파일
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Node.js (향후 npm 도구 사용 시)
+node_modules/
+package-lock.json
+
+# 빌드 결과물
+dist/
+build/
+
+# 환경 변수
+.env
+.env.local

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>황용현 - System Research Engineer</title>
+
+  <!-- Tailwind CSS v4 Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'fade-in': 'fadeIn 0.5s ease-out forwards',
+            'slide-right': 'slideRight 0.8s ease-out forwards',
+          },
+          keyframes: {
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(30px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideRight: {
+              '0%': { opacity: '0', transform: 'translateX(-30px)' },
+              '100%': { opacity: '1', transform: 'translateX(0)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#home" class="font-bold text-xl text-blue-600 dark:text-blue-400">
+          황용현
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="nav-link text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 pb-2 border-b-2 border-transparent hover:border-blue-600 transition-colors">
+            About
+          </a>
+          <a href="#skills" class="nav-link text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 pb-2 border-b-2 border-transparent hover:border-blue-600 transition-colors">
+            Skills
+          </a>
+          <a href="#projects" class="nav-link text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 pb-2 border-b-2 border-transparent hover:border-blue-600 transition-colors">
+            Projects
+          </a>
+          <a href="#contact" class="nav-link text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 pb-2 border-b-2 border-transparent hover:border-blue-600 transition-colors">
+            Contact
+          </a>
+        </div>
+
+        <!-- Dark Mode Toggle & Mobile Menu -->
+        <div class="flex items-center gap-4">
+          <button id="themeToggle" class="p-2 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors" aria-label="Toggle dark mode">
+            <span class="dark:hidden">🌙</span>
+            <span class="hidden dark:inline">☀️</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 border-t border-slate-200 dark:border-slate-700">
+        <a href="#about" class="nav-link block py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600">About</a>
+        <a href="#skills" class="nav-link block py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600">Skills</a>
+        <a href="#projects" class="nav-link block py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600">Projects</a>
+        <a href="#contact" class="nav-link block py-2 text-slate-700 dark:text-slate-300 hover:text-blue-600">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-16 px-4 sm:px-6 lg:px-8 bg-grid-pattern">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <!-- Text Content -->
+      <div class="space-y-6 data-animate">
+        <div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4">
+            안녕하세요,<br>
+            <span class="text-gradient">황용현</span>입니다
+          </h1>
+          <div class="h-20 flex items-center">
+            <h2 class="text-xl sm:text-2xl text-blue-600 dark:text-blue-400 font-mono">
+              <span id="typing-text" class="typing-cursor"></span>
+            </h2>
+          </div>
+        </div>
+
+        <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+          LIG D&A에 근무하고 있는 연구원으로서, 혁신적인 시스템과 솔루션 개발에 열정을 가지고 있습니다.
+          기술을 통해 문제를 해결하고, 지속적인 학습으로 성장하는 것을 목표로 합니다.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a href="#projects" class="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg">
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center px-8 py-3 border-2 border-blue-600 text-blue-600 dark:text-blue-400 dark:border-blue-400 font-semibold rounded-lg hover:bg-blue-50 dark:hover:bg-slate-800 transition-all duration-300">
+            연락하기
+          </a>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="flex justify-center items-center data-animate" style="animation-delay: 0.2s;">
+        <div class="w-64 h-64 rounded-full bg-gradient-to-br from-blue-500 to-cyan-400 p-1">
+          <div class="w-full h-full rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center">
+            <span class="text-7xl font-bold text-blue-600 dark:text-blue-400">YH</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-800 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 data-animate">About Me</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <!-- Stats -->
+        <div class="grid grid-cols-2 gap-6">
+          <div class="bg-slate-100 dark:bg-slate-700 p-6 rounded-2xl text-center data-animate hover:shadow-lg transition-all duration-300">
+            <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 counter" data-target="5">0</div>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">년의 경력</p>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-700 p-6 rounded-2xl text-center data-animate hover:shadow-lg transition-all duration-300" style="animation-delay: 0.1s;">
+            <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 counter" data-target="12">0</div>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">완료한 프로젝트</p>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-700 p-6 rounded-2xl text-center data-animate hover:shadow-lg transition-all duration-300" style="animation-delay: 0.2s;">
+            <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 counter" data-target="20">0</div>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">보유한 기술</p>
+          </div>
+          <div class="bg-slate-100 dark:bg-slate-700 p-6 rounded-2xl text-center data-animate hover:shadow-lg transition-all duration-300" style="animation-delay: 0.3s;">
+            <div class="text-4xl font-bold text-blue-600 dark:text-blue-400">100%</div>
+            <p class="text-slate-600 dark:text-slate-400 mt-2">헌신과 열정</p>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="space-y-6 data-animate" style="animation-delay: 0.2s;">
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            저는 LIG D&A에서 System Research Engineer로 근무하며, 최신 기술과 혁신적인 솔루션 개발에 몰두하고 있습니다.
+          </p>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            웹 개발부터 시스템 구축까지 다양한 분야의 경험을 쌓아왔으며, 각 프로젝트에서 최고의 결과를 도출하기 위해 노력합니다.
+            지속적인 학습과 성장을 추구하는 개발자입니다.
+          </p>
+          <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+            깔끔하고 효율적인 코드, 사용자 중심의 설계, 그리고 팀과의 협업을 중시합니다.
+            새로운 도전과 기회를 항상 환영합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 data-animate">Technical Skills</h2>
+
+      <div id="skillsContainer" class="space-y-12">
+        <!-- Skills will be inserted by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-800 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 data-animate">Projects</h2>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap gap-3 mb-12 data-animate" style="animation-delay: 0.1s;">
+        <button class="filter-btn active px-6 py-2 rounded-full font-semibold bg-blue-600 text-white hover:bg-blue-700 transition-all" data-filter="all">
+          All
+        </button>
+        <button class="filter-btn px-6 py-2 rounded-full font-semibold bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all" data-filter="Web">
+          Web
+        </button>
+        <button class="filter-btn px-6 py-2 rounded-full font-semibold bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-600 transition-all" data-filter="Research">
+          Research
+        </button>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Projects will be inserted by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl font-bold mb-12 data-animate">Contact</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+        <!-- Contact Info -->
+        <div class="space-y-8 data-animate">
+          <div>
+            <h3 class="text-2xl font-semibold mb-4">함께 일하고 싶으신가요?</h3>
+            <p class="text-slate-600 dark:text-slate-400 text-lg">
+              새로운 기회와 협업 제안을 항상 환영합니다.
+              편하게 연락주세요!
+            </p>
+          </div>
+
+          <!-- Contact Info Items -->
+          <div class="space-y-4">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white text-lg">
+                ✉
+              </div>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Email</p>
+                <a href="mailto:vs014@naver.com" class="text-lg font-semibold text-slate-900 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400">
+                  vs014@naver.com
+                </a>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white text-lg">
+                🏢
+              </div>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Company</p>
+                <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">LIG D&A</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center text-white text-lg">
+                📍
+              </div>
+              <div>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Location</p>
+                <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">대한민국</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contactForm" class="space-y-6 data-animate" style="animation-delay: 0.2s;">
+          <div>
+            <label for="name" class="block text-sm font-semibold mb-2">이름</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              required
+            >
+            <span class="error-message text-red-500 text-sm hidden"></span>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm font-semibold mb-2">이메일</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              required
+            >
+            <span class="error-message text-red-500 text-sm hidden"></span>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-semibold mb-2">메시지</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              class="w-full px-4 py-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition resize-none"
+              required
+            ></textarea>
+            <span class="error-message text-red-500 text-sm hidden"></span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-all duration-300 hover:shadow-lg"
+          >
+            메시지 보내기
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 dark:bg-black text-slate-400 py-8 px-4 sm:px-6 lg:px-8 transition-colors">
+    <div class="max-w-6xl mx-auto text-center">
+      <p>&copy; 2024 황용현. 모든 권리 보유.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50"></div>
+
+  <!-- Scripts -->
+  <script src="main.js"></script>
+</body>
+</html>
